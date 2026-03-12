@@ -26,6 +26,7 @@ jobs:
       - name: Set up environment and build packs
         run: |
           sudo apt install openjdk-21-jre make git
+          git submodule update --init --recursive
           ./pack build
           echo 'VERSION='$(cat agentdid127-lavacraft4/pakku.json | head -n 3 | tail -n 1 | tail -c 8 | head -c -3) >> $GITHUB_ENV
       - name: Create Release
@@ -47,7 +48,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           upload_url: ${{ steps.create_release.outputs.upload_url }} # This pulls from the CREATE RELEASE step above, referencing it's ID to get its outputs object, which include a `upload_url`. See this blog post for more info: https://jasonet.co/posts/new-features-of-GITHUB-actions/#passing-data-to-future-steps 
-          asset_path: ./build/modrinth/lavacraft4-${{ env.VERSION }}.mrpack
+          asset_path: ./agentdid127-lavacraft4/build/modrinth/lavacraft4-${{ env.VERSION }}.mrpack
           asset_name: lavacraft4-client-${{ env.VERSION }}.mrpack
           asset_content_type: application/zip
       - name: Upload Release Asset
@@ -57,6 +58,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           upload_url: ${{ steps.create_release.outputs.upload_url }} # This pulls from the CREATE RELEASE step above, referencing it's ID to get its outputs object, which include a `upload_url`. See this blog post for more info: https://jasonet.co/posts/new-features-of-GITHUB-actions/#passing-data-to-future-steps 
-          asset_path: ./build/serverpack/lavacraft4-${{ env.VERSION }}.zip
+          asset_path: ./agentdid127-lavacraft4/build/serverpack/lavacraft4-${{ env.VERSION }}.zip
           asset_name: lavacraft4-serverpack-${{ env.VERSION }}.zip
           asset_content_type: application/zip
